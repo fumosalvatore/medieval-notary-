@@ -3,7 +3,7 @@ import CoreText
 import SwiftUI
 
 @main
-struct GiocoluciaApp: App {
+struct MedievalNotaryApp: App {
     @Environment(\.scenePhase) private var fase
 
     init() {

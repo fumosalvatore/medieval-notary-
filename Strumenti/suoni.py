@@ -27,7 +27,7 @@ def salva(nome, durata, f, morbido=2):
 
 def scrivi(nome, x):
     picco = max(map(abs, x))
-    with wave.open(str(pathlib.Path(__file__).parent.parent / "Giocolucia/Suoni" / f"{nome}.wav"), "wb") as w:
+    with wave.open(str(pathlib.Path(__file__).parent.parent / "MedievalNotary/Suoni" / f"{nome}.wav"), "wb") as w:
         w.setparams((1, 2, HZ, 0, "NONE", ""))
         w.writeframes(b"".join(struct.pack("<h", int(v / picco * 0.7 * 32767)) for v in x))
 

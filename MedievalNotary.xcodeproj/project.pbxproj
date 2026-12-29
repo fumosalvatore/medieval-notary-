@@ -6,10 +6,10 @@
 	objects = {
 		A10000000000000000000001 = {isa = PBXProject; attributes = {LastUpgradeCheck = 2730; }; buildConfigurationList = A10000000000000000000008; developmentRegion = it; hasScannedForEncodings = 0; knownRegions = (it, Base); mainGroup = A10000000000000000000002; productRefGroup = A10000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (A10000000000000000000006); };
 		A10000000000000000000002 = {isa = PBXGroup; children = (A10000000000000000000003, A10000000000000000000004); sourceTree = "<group>"; };
-		A10000000000000000000003 = {isa = PBXFileSystemSynchronizedRootGroup; path = Giocolucia; sourceTree = "<group>"; };
+		A10000000000000000000003 = {isa = PBXFileSystemSynchronizedRootGroup; path = MedievalNotary; sourceTree = "<group>"; };
 		A10000000000000000000004 = {isa = PBXGroup; children = (A10000000000000000000005); name = Products; sourceTree = "<group>"; };
-		A10000000000000000000005 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Giocolucia.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A10000000000000000000006 = {isa = PBXNativeTarget; buildConfigurationList = A10000000000000000000009; buildPhases = (A10000000000000000000007, A1000000000000000000000E); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (A10000000000000000000003); name = Giocolucia; productName = Giocolucia; productReference = A10000000000000000000005; productType = "com.apple.product-type.application"; };
+		A10000000000000000000005 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MedievalNotary.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000006 = {isa = PBXNativeTarget; buildConfigurationList = A10000000000000000000009; buildPhases = (A10000000000000000000007, A1000000000000000000000E); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (A10000000000000000000003); name = MedievalNotary; productName = MedievalNotary; productReference = A10000000000000000000005; productType = "com.apple.product-type.application"; };
 		A1000000000000000000000E = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		A10000000000000000000007 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		A10000000000000000000008 = {isa = XCConfigurationList; buildConfigurations = (A1000000000000000000000A, A1000000000000000000000B); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };

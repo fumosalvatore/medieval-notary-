@@ -31,16 +31,16 @@ Nelle impostazioni si possono attivare il font accessibile e spegnere musica ed 
 
 ## Aprire il progetto
 
-Servono Xcode e iOS 18 o successivo. Apri `Giocolucia.xcodeproj` (il nome originale del progetto) e avvia lo schema `Giocolucia`. Per provarlo su un dispositivo scegli il tuo team in Signing & Capabilities.
+Servono Xcode e iOS 18 o successivo. Apri `MedievalNotary.xcodeproj` e avvia lo schema `MedievalNotary`. Per provarlo su un dispositivo scegli il tuo team in Signing & Capabilities.
 
 Controllo dei livelli:
 
 ```bash
-swiftc Giocolucia/Caso.swift Giocolucia/Livelli.swift Tests/main.swift -o /tmp/giocolucia-test && /tmp/giocolucia-test
+swiftc MedievalNotary/Caso.swift MedievalNotary/Livelli.swift Tests/main.swift -o /tmp/medieval-notary-test && /tmp/medieval-notary-test
 ```
 
 Musica ed effetti sonori sono originali e si rigenerano con `python3 Strumenti/suoni.py`.
 
 ## Crediti
 
-Il font gotico è Jacquard 24, di The Soft Type Project Authors, con licenza [SIL Open Font License 1.1](Giocolucia/Jacquard24-OFL.txt). Disegni, musica e suoni sono stati creati per questo gioco.
+Il font gotico è Jacquard 24, di The Soft Type Project Authors, con licenza [SIL Open Font License 1.1](MedievalNotary/Jacquard24-OFL.txt). Disegni, musica e suoni sono stati creati per questo gioco.

@@ -1,5 +1,5 @@
 // Dalla cartella del progetto:
-// swiftc Giocolucia/Caso.swift Giocolucia/Livelli.swift Tests/main.swift -o /tmp/giocolucia-test && /tmp/giocolucia-test
+// swiftc MedievalNotary/Caso.swift MedievalNotary/Livelli.swift Tests/main.swift -o /tmp/medieval-notary-test && /tmp/medieval-notary-test
 precondition(livelli.map(\.id) == [1, 2, 3, 4, 5])
 precondition(Set(livelli.map(\.documenti.count)) == [4, 5])
 for l in livelli {
