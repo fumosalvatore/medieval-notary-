@@ -48,7 +48,7 @@ struct MondiView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Testata(titolo: "Scegli il mondo", indietro: indietro)
+            Testata(titolo: String(localized: "Scegli il mondo"), indietro: indietro)
             GeometryReader { g in
                 HStack(spacing: 16) {
                     ForEach(mondi) { m in Carta(mondo: m) { apri(m) } }
@@ -103,6 +103,6 @@ struct MondiView: View {
             .accessibilityAddTraits(.isButton)
         }
 
-        private var progresso: String { "\(min(risolti, mondo.livelli.count)) livelli su \(mondo.livelli.count)" }
+        private var progresso: String { String(localized: "\(min(risolti, mondo.livelli.count)) livelli su \(mondo.livelli.count)") }
     }
 }

@@ -88,13 +88,20 @@ struct PrincipaleView: View {
         .background(Color.notte.ignoresSafeArea())
     }
 
-    private func quadrato(_ titolo: String, disegno: Pixel, azione: @escaping () -> Void) -> some View {
+    private func quadrato(_ titolo: LocalizedStringKey, disegno: Pixel, azione: @escaping () -> Void) -> some View {
         Button(action: azione) {
-            VStack(spacing: 14) {
-                disegno.frame(width: 80, height: 80)
+            VStack(spacing: 12) {
+                // timbro e libro poggiano sulla stessa mensola: hanno pesi diversi e senza sembrano a due altezze
+                VStack(spacing: 0) {
+                    disegno.frame(width: 80, height: 80)
+                    Color.legno.frame(width: 128, height: 5)
+                    Color.notte.frame(width: 128, height: 2)
+                }
                 Text(titolo).font(.goticoTasto).foregroundStyle(Color.rubrica)
                     .lineLimit(1).minimumScaleFactor(0.6).padding(.horizontal, 8)
+                    .frame(height: 38) // uguale per tutti: una scritta rimpicciolita non sposta il disegno
             }
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge) // spazio fisso
             .frame(width: 176, height: 176)
             .background(Color.foglio)
             .border(Color.oro, width: 4)
@@ -112,7 +119,7 @@ struct CreditsView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Testata(titolo: "Credits", indietro: indietro)
+            Testata(titolo: String(localized: "Credits"), indietro: indietro)
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(avvertenza)
@@ -125,7 +132,7 @@ struct CreditsView: View {
                             }
                         }
                     }
-                    sezione("Il gioco")
+                    sezione(String(localized: "Il gioco"))
                     ForEach(creditiGioco, id: \.self) { Text(rubricato: $0) }
                 }
                 .font(.testo)
@@ -236,7 +243,7 @@ struct MappaView: View {
         .dynamicTypeSize(...DynamicTypeSize.xLarge) // spazio fisso
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Livello \(l.id): \(l.titolo)")
-        .accessibilityValue(l.id <= risolti ? "Risolto" : aperto ? "Aperto" : "Chiuso")
+        .accessibilityValue(l.id <= risolti ? String(localized: "Risolto") : aperto ? String(localized: "Aperto") : String(localized: "Chiuso"))
         .accessibilityAddTraits(.isButton)
     }
 }

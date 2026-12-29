@@ -121,6 +121,14 @@ extension Giudizio {
 }
 
 extension Timbro {
+    var nome: String {
+        switch self {
+        case .registrato: String(localized: "Registrato")
+        case .respinto: String(localized: "Respinto")
+        case .nonProvato: String(localized: "Non provato")
+        }
+    }
+
     var colore: Color {
         switch self {
         case .registrato: .verderame

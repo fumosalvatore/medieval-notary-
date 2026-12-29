@@ -17,7 +17,7 @@ struct ImpostazioniView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Testata(titolo: "Impostazioni", indietro: indietro)
+            Testata(titolo: String(localized: "Impostazioni"), indietro: indietro)
                 .id(fontAccessibile) // ridisegna il titolo con il nuovo carattere
             ScrollView {
                 VStack(spacing: 12) {
@@ -40,7 +40,7 @@ struct ImpostazioniView: View {
         .onChange(of: musica) { Musica.aggiorna(attiva: true) }
     }
 
-    private func voce(_ titolo: String, _ nota: String, _ valore: Binding<Bool>) -> some View {
+    private func voce(_ titolo: LocalizedStringKey, _ nota: LocalizedStringKey, _ valore: Binding<Bool>) -> some View {
         Toggle(isOn: valore) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(titolo).font(.evidenza)

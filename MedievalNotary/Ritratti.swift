@@ -890,8 +890,8 @@ extension Pixel {
         ".abccakkkkffkkkkkkffkkka..",
         ".agggalllljjlllllljjllla..",
         ".abccakkkkjjkkkkkkjjkkka..",
-        ".abccalllljjlllllljjllla..",
-        "..aaaaaaaaaaaaaaaaaaaaa...",
+        ".abccacccccccccccccccccca.",
+        "..aaaaaaaaaaaaaaaaaaaaaa..",
     ], tinte: [
         "a": 0x120F14, "b": 0x2950A6, "c": 0x193064, "d": 0x2E5ABA, "e": 0x214085, "f": 0xDBAD47, "g": 0x946924,
         "h": 0xCF241C, "i": 0x941A14, "j": 0x805729, "k": 0xBDB096, "l": 0xF2E8CF,

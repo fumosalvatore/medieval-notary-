@@ -32,7 +32,7 @@ struct ManoscrittoView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Manoscritto")
         .accessibilityValue(manoscritto.righe.joined(separator: " ")
-            .replacingOccurrences(of: "#", with: letto ? manoscritto.parola : "[parola macchiata: \(manoscritto.leggibile)]"))
+            .replacingOccurrences(of: "#", with: letto ? manoscritto.parola : String(localized: "[parola macchiata: \(manoscritto.leggibile)]")))
     }
 
     private var parola: some View {

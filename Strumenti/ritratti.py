@@ -481,8 +481,9 @@ def timbro(segno, c):
 def libro():
     """Codice chiuso: cuoio blu, cornice e croce d'oro, borchie, pagine e fermagli."""
     c = OLTREMARE
-    # il taglio delle pagine
-    stendi(forma((4, 20), (23, 20), (23, 25), (4, 25)), lambda x, y: FOGLIO_OMBRA if y % 2 else FOGLIO)
+    # la coperta di sotto, larga come quella di sopra, e il taglio delle pagine
+    stendi(forma((2, 24), (24, 24), (24, 25), (2, 25)), lambda x, y: tono(c, .75))
+    stendi(forma((4, 20), (23, 20), (23, 24), (4, 24)), lambda x, y: FOGLIO_OMBRA if y % 2 else FOGLIO)
     # la coperta di sopra, con il dorso a sinistra
     stendi(forma((2, 1), (24, 1), (24, 20), (2, 20)), sfuma(lambda x, y: (17 - x - y) / 5, tono(c, 1.4), c))
     stendi(forma((2, 1), (5, 1), (5, 25), (2, 25)), lambda x, y: ORO_OMBRA if y in (4, 10, 16, 22) else tono(c, 1.25) if x == 2 else tono(c, .75))
@@ -493,12 +494,13 @@ def libro():
     tratto(ORO, *((14, y) for y in range(6, 16)), *((x, 10) for x in range(10, 20)), (13, 6), (10, 9), (13, 15))
     tratto(ORO_OMBRA, *((15, y) for y in range(6, 16)), *((x, 11) for x in range(10, 20)), (16, 6), (19, 9), (16, 15), (10, 12), (19, 12))
     tratto(tono(RUBRICA, 1.4), (14, 10)); tratto(RUBRICA, (15, 10), (14, 11), (15, 11))
+    tratto(tono(c, .75), *((x, 24) for x in range(6, 24)))
     # borchie agli angoli
     for x, y in ((7, 2), (21, 2), (7, 17), (21, 17)):
         tratto(ORO, (x, y), (x + 1, y), (x, y + 1)); tratto(ORO_OMBRA, (x + 1, y + 1))
     # fermagli
     for x in (10, 18):
-        tratto(BRONZO, *((x, y) for y in range(20, 25)), *((x + 1, y) for y in range(20, 25)))
+        tratto(BRONZO, *((x, y) for y in range(20, 24)), *((x + 1, y) for y in range(20, 24)))
         tratto(ORO, (x, 21), (x + 1, 21))
 
 

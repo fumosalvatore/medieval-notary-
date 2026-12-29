@@ -33,6 +33,8 @@ I documenti sono reali, spesso riassunti, e le fonti sono elencate nei Credits. 
 
 Nelle impostazioni si possono attivare il font accessibile e spegnere musica ed effetti sonori. Si gioca in orizzontale, su iPhone e iPad.
 
+Il gioco è in italiano e in inglese: segue la lingua del dispositivo, e in ogni altra lingua usa l'inglese. Le traduzioni sono in `MedievalNotary/Localizable.xcstrings` (schermate) e `MedievalNotary/Livelli.xcstrings` (livelli); il controllo dei livelli verifica entrambe le lingue.
+
 ## Aprire il progetto
 
 Servono Xcode e iOS 18 o successivo. Apri `MedievalNotary.xcodeproj` e avvia lo schema `MedievalNotary`. Per provarlo su un dispositivo scegli il tuo team in Signing & Capabilities.
@@ -40,7 +42,7 @@ Servono Xcode e iOS 18 o successivo. Apri `MedievalNotary.xcodeproj` e avvia lo 
 Controllo dei livelli:
 
 ```bash
-swiftc MedievalNotary/{Caso,Livelli,Islam,Peste}.swift Tests/main.swift -o /tmp/medieval-notary-test && /tmp/medieval-notary-test
+swiftc MedievalNotary/{Caso,Livelli,Islam,Peste,Traduzione}.swift Tests/main.swift -o /tmp/medieval-notary-test && /tmp/medieval-notary-test
 ```
 
 Musica ed effetti sonori sono originali e si rigenerano con `python3 Strumenti/suoni.py`. I personaggi, i timbri e il libro sono disegnati da `python3 Strumenti/ritratti.py`.

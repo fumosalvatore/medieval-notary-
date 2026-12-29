@@ -13,7 +13,8 @@ enum Tema: Int, CaseIterable {
     case latino = 1, islam, peste
 }
 
-let mondi = [
+/// I testi come sono scritti, in italiano. Il gioco usa `mondi`, nella lingua del dispositivo.
+let mondiItaliani = [
     Mondo(tema: .latino, nome: "L'Occidente latino", epoca: "Papi, imperatori e leggende", livelli: livelli),
     Mondo(tema: .islam, nome: "Le terre dell'Islam", epoca: "Il Cairo, Baghdad, Damasco", livelli: livelliIslam),
     Mondo(tema: .peste, nome: "La peste nera", epoca: "L'Europa dopo il 1347", livelli: livelliPeste),
@@ -138,7 +139,7 @@ enum Giudizio {
     case fedele, debole, falso
 }
 
-let regole = [
+let regoleItaliane = [
     "Premi **Avanti** per chiamare chi è in fila. Ognuno porta un documento e una richiesta. Finché non la risolvi, la fila non avanza.",
     "**Timbro.** Registrato se le fonti provano la frase, Respinto se la smentiscono, Non provato se non bastano.",
     "**Prove.** La Cronaca ti dice in quali documenti cercare. Aprili e tocca il passo giusto in ognuno.",
@@ -147,9 +148,9 @@ let regole = [
     "Se sbagli puoi creare un falso storico: premi **Raschia** e riprova.",
 ]
 
-let avvertenza = "Il notaio, i visitatori e le loro richieste sono inventati. I documenti sono reali, spesso riassunti; le traduzioni italiane sono nostre. I manoscritti macchiati sono disegni nostri con parole tratte dalle fonti, non foto di originali. Miniature, sigilli, scritte gotiche e mappe sono decorazioni moderne. I medici col becco sono una scelta di fantasia: la maschera è del Seicento, e un livello lo spiega."
+let avvertenzaItaliana = "Il notaio, i visitatori e le loro richieste sono inventati. I documenti sono reali, spesso riassunti; le traduzioni italiane sono nostre. I manoscritti macchiati sono disegni nostri con parole tratte dalle fonti, non foto di originali. Miniature, sigilli, scritte gotiche e mappe sono decorazioni moderne. I medici col becco sono una scelta di fantasia: la maschera è del Seicento, e un livello lo spiega."
 
-let creditiGioco = [
+let creditiItaliani = [
     "**Font.** Jacquard 24, di The Soft Type Project Authors, con licenza SIL Open Font License 1.1.",
     "**Disegni, musica e suoni.** Creati per questo gioco, senza brani o campioni di altri.",
 ]

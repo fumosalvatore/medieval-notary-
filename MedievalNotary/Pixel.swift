@@ -222,6 +222,6 @@ struct Via: View {
         }
         .clipped()
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(inFila == 0 ? "La fila è vuota" : "In fila: \(inFila)")
+        .accessibilityLabel(inFila == 0 ? String(localized: "La fila è vuota") : String(localized: "In fila: \(inFila)"))
     }
 }

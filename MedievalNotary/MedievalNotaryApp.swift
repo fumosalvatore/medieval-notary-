@@ -38,7 +38,7 @@ struct BancoView: View {
     let prosegui: () -> Void
     let esci: () -> Void
 
-    private static let incarico = "Incarico", cronaca = "Cronaca"
+    private static let incarico = String(localized: "Incarico"), cronaca = String(localized: "Cronaca")
     private var documenti: [Documento] { livello.documenti }
 
     // shortcut: uscendo a metà si perde il livello in corso, salvarlo se diventerà più lungo di una seduta
@@ -216,19 +216,19 @@ struct BancoView: View {
 
     /// Il tasto grande: che cosa si può fare adesso, se si può fare qualcosa.
     private var prossimaMossa: (testo: String, azione: (@MainActor () -> Void)?) {
-        if sigillata { return ("Compiuto", nil) }
-        if risolta { return (arrivati < documenti.count ? "Avanti!" : "Sigilla", { avanza() }) }
-        if risposta != nil { return ("Raschia", { raschia() }) }
+        if sigillata { return (String(localized: "Compiuto"), nil) }
+        if risolta { return (arrivati < documenti.count ? String(localized: "Avanti!") : String(localized: "Sigilla"), { avanza() }) }
+        if risposta != nil { return (String(localized: "Raschia"), { raschia() }) }
         switch visitatore?.richiesta.giusto {
         case .passi(let p):
-            return indicati.count == p.count ? ("Consegna", { consegna(.passi(Set(indicati))) }) : ("Trova le prove", nil)
+            return indicati.count == p.count ? (String(localized: "Consegna"), { consegna(.passi(Set(indicati))) }) : (String(localized: "Trova le prove"), nil)
         case .ordine(let fatti):
-            return sequenza.count == fatti.count ? ("Consegna", { consegna(.ordine(sequenza)) }) : ("Metti in ordine", nil)
+            return sequenza.count == fatti.count ? (String(localized: "Consegna"), { consegna(.ordine(sequenza)) }) : (String(localized: "Metti in ordine"), nil)
         case .parola:
-            guard let m = manoscritto, lettere.count == m.nascoste.count else { return ("Trascrivi", nil) }
-            return ("Consegna", { consegna(.parola(m.componi(lettere.map { m.lettere[$0] }))) })
+            guard let m = manoscritto, lettere.count == m.nascoste.count else { return (String(localized: "Trascrivi"), nil) }
+            return (String(localized: "Consegna"), { consegna(.parola(m.componi(lettere.map { m.lettere[$0] }))) })
         default:
-            return ("Prima timbra", nil)
+            return (String(localized: "Prima timbra"), nil)
         }
     }
 
@@ -275,7 +275,7 @@ struct BancoView: View {
                 .contentShape(.rect)
         }
         .accessibilityLabel(documenti.first { $0.id == id }.map { "\(id). \($0.titolo)" } ?? id)
-        .accessibilityValue(aperti.last == id ? "Davanti" : aperti.contains(id) ? "Sul tavolo" : "Riposto")
+        .accessibilityValue(aperti.last == id ? String(localized: "Davanti") : aperti.contains(id) ? String(localized: "Sul tavolo") : String(localized: "Riposto"))
     }
 
     // MARK: Cronaca
@@ -320,19 +320,19 @@ struct BancoView: View {
 
     private func verdetto(_ g: Giudizio, _ r: Risposta) -> String {
         switch (g, r) {
-        case (.fedele, _): "Cronaca fedele."
-        case (.falso, _): "Hai creato un falso storico!"
-        case (.debole, .passi): "Non tutte le prove reggono."
-        case (.debole, _): "Troppa prudenza: le fonti qui dicono abbastanza."
+        case (.fedele, _): String(localized: "Cronaca fedele.")
+        case (.falso, _): String(localized: "Hai creato un falso storico!")
+        case (.debole, .passi): String(localized: "Non tutte le prove reggono.")
+        case (.debole, _): String(localized: "Troppa prudenza: le fonti qui dicono abbastanza.")
         }
     }
 
     private func impronta(_ r: Risposta, _ g: Giudizio) -> Impronta {
         switch r {
-        case .timbro(let t): Impronta(testo: t.rawValue, colore: t.colore)
-        case .passi: Impronta(testo: "Provato", colore: g.colore)
-        case .ordine: Impronta(testo: g == .fedele ? "In ordine" : "Fuori ordine", colore: g.colore)
-        case .parola: Impronta(testo: g == .fedele ? "Trascritto" : "Mal letto", colore: g.colore)
+        case .timbro(let t): Impronta(testo: t.nome, colore: t.colore)
+        case .passi: Impronta(testo: String(localized: "Provato"), colore: g.colore)
+        case .ordine: Impronta(testo: g == .fedele ? String(localized: "In ordine") : String(localized: "Fuori ordine"), colore: g.colore)
+        case .parola: Impronta(testo: g == .fedele ? String(localized: "Trascritto") : String(localized: "Mal letto"), colore: g.colore)
         }
     }
 
@@ -395,7 +395,7 @@ struct BancoView: View {
                     } label: {
                         HStack(spacing: 8) {
                             Capolettera(lettera: doc, lato: 28)
-                            Text(p.map(livello.citazione) ?? "Apri \(doc) e tocca un passo").font(.nota).lineLimit(Font.accessibile ? 2 : 1)
+                            Text(p.map(livello.citazione) ?? String(localized: "Apri \(doc) e tocca un passo")).font(.nota).lineLimit(Font.accessibile ? 2 : 1)
                             Spacer(minLength: 0)
                             if let p, risposta != nil {
                                 Pixel.segno(passiRichiesti.contains(p) ? .fedele : .falso).frame(width: 18, height: 18)
@@ -407,7 +407,7 @@ struct BancoView: View {
                         .border(Color.oro)
                     }
                     .buttonStyle(Tasto())
-                    .accessibilityValue(p == nil || risposta == nil ? "" : passiRichiesti.contains(p!) ? "Giusto" : "Sbagliato")
+                    .accessibilityValue(p == nil || risposta == nil ? "" : passiRichiesti.contains(p!) ? String(localized: "Giusto") : String(localized: "Sbagliato"))
                 }
             }
         }
@@ -419,7 +419,7 @@ struct BancoView: View {
                 Button { consegna(.timbro(t)) } label: {
                     VStack(spacing: 4) {
                         Pixel.timbro(t).frame(height: 44)
-                        Text(t.rawValue)
+                        Text(t.nome)
                             .font(.etichetta).lineLimit(1)
                             .dynamicTypeSize(...DynamicTypeSize.large) // spazio fisso
                             .foregroundStyle(t.colore)
@@ -501,7 +501,7 @@ struct BancoView: View {
         }
         .buttonStyle(Tasto())
         .accessibilityLabel(f)
-        .accessibilityValue(posto.map { "Posto \($0)" } ?? "Da ordinare")
+        .accessibilityValue(posto.map { String(localized: "Posto \($0)") } ?? String(localized: "Da ordinare"))
     }
 
     @ViewBuilder
@@ -509,7 +509,7 @@ struct BancoView: View {
         HStack(spacing: 10) {
             Pixel.sigillo(rotto: falsi > 0).frame(width: 104, height: 118)
             VStack(alignment: .leading, spacing: 8) {
-                Text(rubricato: falsi == 0 ? "**Cronaca fedele.** Nessun falso storico." : "**Falsi creati: \(falsi).** Ne resta la traccia.")
+                Text(rubricato: falsi == 0 ? String(localized: "**Cronaca fedele.** Nessun falso storico.") : String(localized: "**Falsi creati: \(falsi).** Ne resta la traccia."))
                 Button(action: prosegui) {
                     Text("Prosegui")
                         .font(.goticoTasto)
@@ -528,7 +528,7 @@ struct BancoView: View {
             Text("«\(richiesta.affermazione)»").font(.evidenza)
             switch richiesta.giusto {
             case .timbro(let t):
-                Text(t.rawValue).font(.evidenza).foregroundStyle(t.colore)
+                Text(t.nome).font(.evidenza).foregroundStyle(t.colore)
             case .passi(let passi):
                 ForEach(passi.map(livello.citazione).sorted(), id: \.self) { Text($0).font(.evidenza).foregroundStyle(Color.oltremare) }
             case .ordine(let fatti):
