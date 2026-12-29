@@ -20,6 +20,13 @@ struct MedievalNotaryApp: App {
                 .preferredColorScheme(.light)
                 .tint(.rubrica)
                 .onChange(of: fase, initial: true) { Musica.aggiorna(attiva: fase == .active) }
+                // un'altra app ha cominciato o smesso di suonare, oppure è finita una telefonata
+                .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.silenceSecondaryAudioHintNotification).receive(on: DispatchQueue.main)) { _ in
+                    Musica.aggiorna(attiva: fase == .active)
+                }
+                .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification).receive(on: DispatchQueue.main)) { _ in
+                    Musica.aggiorna(attiva: fase == .active)
+                }
         }
     }
 }

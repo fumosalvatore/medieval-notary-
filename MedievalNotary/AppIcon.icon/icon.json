@@ -1,0 +1,33 @@
+{
+  "fill-specializations" : [
+    { "value" : { "automatic-gradient" : "srgb:0.10000,0.20000,0.50000,1.00000" } },
+    { "appearance" : "dark", "value" : { "automatic-gradient" : "srgb:0.05000,0.09000,0.22000,1.00000" } }
+  ],
+  "groups" : [
+    {
+      "name" : "Lettera",
+      "layers" : [ { "glass" : true, "image-name" : "lettera.svg", "name" : "lettera" } ],
+      "shadow" : { "kind" : "layer-color", "opacity" : 0.5 },
+      "specular" : true,
+      "translucency" : { "enabled" : true, "value" : 0.2 }
+    },
+    {
+      "name" : "Riquadro",
+      "layers" : [
+        { "glass" : true, "image-name" : "riquadro.svg", "name" : "riquadro" },
+        { "glass" : true, "image-name" : "cornice.svg", "name" : "cornice" }
+      ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
+      "specular" : true,
+      "translucency" : { "enabled" : true, "value" : 0.3 }
+    },
+    {
+      "name" : "Racemi",
+      "layers" : [ { "glass" : true, "image-name" : "racemi.svg", "name" : "racemi" } ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.4 },
+      "specular" : true,
+      "translucency" : { "enabled" : true, "value" : 0.3 }
+    }
+  ],
+  "supported-platforms" : { "squares" : [ "iOS" ] }
+}

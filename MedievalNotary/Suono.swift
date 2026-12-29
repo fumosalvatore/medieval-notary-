@@ -25,13 +25,13 @@ enum Musica {
     private static let lettore: AVAudioPlayer? = {
         let l = Bundle.main.url(forResource: "musica", withExtension: "wav").flatMap { try? AVAudioPlayer(contentsOf: $0) }
         l?.numberOfLoops = -1
-        l?.volume = 0.1 // ben sotto gli effetti
+        l?.volume = 0.17 // sotto gli effetti, ma si deve sentire anche dal telefono
         return l
     }()
 
     static func aggiorna(attiva: Bool) {
         // se chi gioca ascolta già altro, il liuto tace
-        if attiva, UserDefaults.standard.bool(forKey: Preferenza.musica), !AVAudioSession.sharedInstance().isOtherAudioPlaying {
+        if attiva, UserDefaults.standard.bool(forKey: Preferenza.musica), !AVAudioSession.sharedInstance().secondaryAudioShouldBeSilencedHint {
             lettore?.play()
         } else {
             lettore?.pause()
