@@ -2,29 +2,49 @@ import SwiftUI
 
 /// Decide quale schermata mostrare.
 struct GiocoView: View {
-    private enum Schermata { case principale, impostazioni, credits, mappa, livello(Livello) }
+    private enum Schermata { case principale, impostazioni, credits, mondi, mappa(Mondo), livello(Mondo, Livello) }
 
     @State private var schermata = Schermata.principale
-    /// Quanti livelli sono stati risolti, in ordine.
-    @AppStorage("risolti") private var risolti = 0
+
+    private var tema: Tema {
+        switch schermata {
+        case .mappa(let m), .livello(let m, _): m.tema
+        default: .latino
+        }
+    }
 
     var body: some View {
+        contenuto
+            .environment(\.tema, tema)
+            .onChange(of: tema) { Musica.cambia(tema) }
+    }
+
+    @ViewBuilder
+    private var contenuto: some View {
         switch schermata {
         case .principale:
-            PrincipaleView(gioca: { vai(.mappa) }, impostazioni: { vai(.impostazioni) }, credits: { vai(.credits) })
+            PrincipaleView(gioca: { vai(.mondi) }, impostazioni: { vai(.impostazioni) }, credits: { vai(.credits) })
         case .impostazioni:
             ImpostazioniView { vai(.principale) }
         case .credits:
             CreditsView { vai(.principale) }
-        case .mappa:
-            MappaView(risolti: risolti, apri: { vai(.livello($0)) }, indietro: { vai(.principale) })
-        case .livello(let livello):
+        case .mondi:
+            MondiView(apri: { vai(.mappa($0)) }, indietro: { vai(.principale) })
+        case .mappa(let mondo):
+            MappaView(mondo: mondo, apri: { vai(.livello(mondo, $0)) }, indietro: { vai(.mondi) })
+        case .livello(let mondo, let livello):
             BancoView(livello: livello,
-                      risolto: { risolti = max(risolti, livello.id) },
-                      prosegui: { vai(livelli.first { $0.id == livello.id + 1 }.map(Schermata.livello) ?? .mappa) },
-                      esci: { vai(.mappa) })
-                .id(livello.id) // ogni livello comincia con il banco vuoto
+                      risolto: { segna(livello, in: mondo) },
+                      prosegui: { vai(mondo.livelli.first { $0.id == livello.id + 1 }.map { .livello(mondo, $0) } ?? .mappa(mondo)) },
+                      esci: { vai(.mappa(mondo)) })
+                .id("\(mondo.id).\(livello.id)") // ogni livello comincia con il banco vuoto
         }
+    }
+
+    /// I livelli si risolvono in ordine: basta ricordare il più alto.
+    private func segna(_ livello: Livello, in mondo: Mondo) {
+        let prima = UserDefaults.standard.integer(forKey: mondo.chiave)
+        UserDefaults.standard.set(max(prima, livello.id), forKey: mondo.chiave)
     }
 
     private func vai(_ s: Schermata) {
@@ -59,7 +79,7 @@ struct PrincipaleView: View {
             Text("Non creare falsi storici").font(.testo).foregroundStyle(Color.foglio)
             Spacer(minLength: 0)
             HStack(spacing: 32) {
-                quadrato("Inizia gioco", disegno: .timbro(.respinto), azione: gioca)
+                quadrato("Inizia gioco", disegno: .timbro(.registrato), azione: gioca)
                 quadrato("Credits", disegno: .libro, azione: credits)
             }
             Spacer(minLength: 0)
@@ -96,10 +116,13 @@ struct CreditsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(avvertenza)
-                    ForEach(livelli) { l in
-                        sezione("\(l.id). \(l.titolo)")
-                        ForEach(l.documenti) { d in
-                            Text(rubricato: "**\(d.id). \(d.titolo)**\n\(d.fonte)")
+                    ForEach(mondi) { m in
+                        Text(m.nome).font(.goticoTasto).foregroundStyle(Color.rubrica).padding(.top, 16).accessibilityAddTraits(.isHeader)
+                        ForEach(m.livelli) { l in
+                            sezione("\(l.id). \(l.titolo)")
+                            ForEach(l.documenti) { d in
+                                Text(rubricato: "**\(d.id). \(d.titolo)**\n\(d.fonte)")
+                            }
                         }
                     }
                     sezione("Il gioco")
@@ -150,22 +173,32 @@ struct Testata: View {
 // MARK: Mappa
 
 struct MappaView: View {
-    let risolti: Int
+    let mondo: Mondo
     let apri: (Livello) -> Void
     let indietro: () -> Void
+    @AppStorage private var risolti: Int
+
+    init(mondo: Mondo, apri: @escaping (Livello) -> Void, indietro: @escaping () -> Void) {
+        self.mondo = mondo
+        self.apri = apri
+        self.indietro = indietro
+        _risolti = AppStorage(wrappedValue: 0, mondo.chiave)
+    }
 
     /// Tappe sulla carta, in frazioni della sua misura. È una carta di fantasia, non geografica.
-    private static let tappe = [
+    private var tappe: [CGPoint] { mondo.livelli.count == 3 ? Self.tre : Self.cinque }
+    private static let tre = [CGPoint(x: 0.16, y: 0.62), CGPoint(x: 0.50, y: 0.28), CGPoint(x: 0.84, y: 0.62)]
+    private static let cinque = [
         CGPoint(x: 0.10, y: 0.62), CGPoint(x: 0.30, y: 0.28), CGPoint(x: 0.50, y: 0.62), CGPoint(x: 0.70, y: 0.28), CGPoint(x: 0.90, y: 0.62),
     ]
 
     var body: some View {
         VStack(spacing: 0) {
-            Testata(titolo: "La via del notaio", indietro: indietro)
+            Testata(titolo: mondo.nome, indietro: indietro)
             GeometryReader { g in
                 ZStack {
-                    Carta(tappe: Self.tappe, risolti: risolti)
-                    ForEach(Array(zip(livelli, Self.tappe)), id: \.0.id) { l, p in
+                    Carta(tappe: tappe, risolti: risolti)
+                    ForEach(Array(zip(mondo.livelli, tappe)), id: \.0.id) { l, p in
                         tappa(l).position(x: p.x * g.size.width, y: p.y * g.size.height + 22)
                     }
                 }

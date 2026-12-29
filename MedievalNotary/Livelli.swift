@@ -16,7 +16,7 @@ let livelli = [
             documenti: anagni),
 ]
 
-private let schedaModerna = "*Scheda moderna, fuori dal tempo del racconto.*"
+let schedaModerna = "*Scheda moderna, fuori dal tempo del racconto.*"
 
 // MARK: 2. La papessa Giovanna
 

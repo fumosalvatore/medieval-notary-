@@ -8,15 +8,19 @@
 
 | La mappa | Il banco del notaio |
 | --- | --- |
-| ![La mappa dei livelli](Foto/2-mappa.png) | ![Un documento e la Cronaca](Foto/3-banco.png) |
+| ![La mappa dei livelli](Foto/3-mappa.png) | ![Un documento e la Cronaca](Foto/4-banco.png) |
 
-## I livelli
+## I mondi
 
-1. La Donazione di Costantino
-2. La papessa Giovanna
-3. Le paure dell'anno Mille
-4. I Vespri siciliani
-5. Lo schiaffo di Anagni
+**L'Occidente latino:** La Donazione di Costantino, La papessa Giovanna, Le paure dell'anno Mille, I Vespri siciliani, Lo schiaffo di Anagni.
+
+**Le terre dell'Islam:** La biblioteca di Alessandria, L'elefante del califfo, Saladino a Gerusalemme.
+
+**La peste nera:** Le navi di Caffa, Il medico col becco, I pozzi avvelenati.
+
+![La scelta del mondo](Foto/2-mondi.png)
+
+Ogni mondo ha i suoi personaggi, la sua mappa e la sua musica.
 
 I documenti sono reali, spesso riassunti, e le fonti sono elencate nei Credits. Il notaio, i visitatori e le loro richieste sono inventati.
 
@@ -36,10 +40,10 @@ Servono Xcode e iOS 18 o successivo. Apri `MedievalNotary.xcodeproj` e avvia lo 
 Controllo dei livelli:
 
 ```bash
-swiftc MedievalNotary/Caso.swift MedievalNotary/Livelli.swift Tests/main.swift -o /tmp/medieval-notary-test && /tmp/medieval-notary-test
+swiftc MedievalNotary/{Caso,Livelli,Islam,Peste}.swift Tests/main.swift -o /tmp/medieval-notary-test && /tmp/medieval-notary-test
 ```
 
-Musica ed effetti sonori sono originali e si rigenerano con `python3 Strumenti/suoni.py`.
+Musica ed effetti sonori sono originali e si rigenerano con `python3 Strumenti/suoni.py`. I personaggi e i timbri sono disegnati da `python3 Strumenti/ritratti.py`.
 
 ## Crediti
 

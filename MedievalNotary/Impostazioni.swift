@@ -23,7 +23,7 @@ struct ImpostazioniView: View {
                 VStack(spacing: 12) {
                     voce("Font accessibile", "Caratteri semplici e più grandi al posto del gotico.", $fontAccessibile)
                     Divider().overlay(Color.oro)
-                    voce("Musica", "Un liuto in sottofondo.", $musica)
+                    voce("Musica", "Un brano diverso per ogni mondo.", $musica)
                     Divider().overlay(Color.oro)
                     voce("Effetti sonori", "Timbri, campana, successo ed errore.", $effetti)
                 }

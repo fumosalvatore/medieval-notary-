@@ -1,3 +1,24 @@
+/// Un gruppo di livelli con la sua epoca, i suoi personaggi, i suoi colori e la sua musica.
+struct Mondo: Identifiable {
+    let tema: Tema
+    let nome: String
+    let epoca: String
+    let livelli: [Livello]
+    var id: Int { tema.rawValue }
+    /// Dove si salvano i progressi. Il primo mondo tiene la chiave di sempre.
+    var chiave: String { id == 1 ? "risolti" : "risolti\(id)" }
+}
+
+enum Tema: Int, CaseIterable {
+    case latino = 1, islam, peste
+}
+
+let mondi = [
+    Mondo(tema: .latino, nome: "L'Occidente latino", epoca: "Papi, imperatori e leggende", livelli: livelli),
+    Mondo(tema: .islam, nome: "Le terre dell'Islam", epoca: "Il Cairo, Baghdad, Damasco", livelli: livelliIslam),
+    Mondo(tema: .peste, nome: "La peste nera", epoca: "L'Europa dopo il 1347", livelli: livelliPeste),
+]
+
 struct Livello: Identifiable {
     let id: Int
     let titolo: String
@@ -52,6 +73,10 @@ struct Visitatore {
 
 enum Figura {
     case chierico, monaco, studiosa, umanista, studioso, soldato, dama, mercante
+    // le terre dell'Islam
+    case cadi, sapiente, copista, mercanteOriente, mamelucco
+    // la peste nera
+    case dottore, dottoreRosso, dottoreBianco, becchino, lutto
 }
 
 /// Una frase da mettere nella Cronaca. Si risolve con i documenti arrivati fino a quel momento.
@@ -122,7 +147,7 @@ let regole = [
     "Se sbagli puoi creare un falso storico: premi **Raschia** e riprova.",
 ]
 
-let avvertenza = "Il notaio, i visitatori e le loro richieste sono inventati. I documenti sono reali, spesso riassunti; le traduzioni italiane sono nostre. I manoscritti macchiati sono disegni nostri con parole tratte dalle fonti, non foto di originali. Miniature, sigilli, scritte gotiche e mappa sono decorazioni moderne."
+let avvertenza = "Il notaio, i visitatori e le loro richieste sono inventati. I documenti sono reali, spesso riassunti; le traduzioni italiane sono nostre. I manoscritti macchiati sono disegni nostri con parole tratte dalle fonti, non foto di originali. Miniature, sigilli, scritte gotiche e mappe sono decorazioni moderne. I medici col becco sono una scelta di fantasia: la maschera è del Seicento, e un livello lo spiega."
 
 let creditiGioco = [
     "**Font.** Jacquard 24, di The Soft Type Project Authors, con licenza SIL Open Font License 1.1.",

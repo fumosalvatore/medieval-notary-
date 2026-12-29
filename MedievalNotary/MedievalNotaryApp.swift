@@ -56,6 +56,7 @@ struct BancoView: View {
     @State private var aperti = [incarico]
     @State private var posizioni: [String: CGPoint] = [:]
     @Environment(\.accessibilityReduceMotion) private var menoMovimento
+    @Environment(\.tema) private var tema
 
     private var visitatore: Visitatore? { arrivati > 0 ? documenti[arrivati - 1].portatore : nil }
     private var risolta: Bool { visitatore.map { $0.richiesta.giusto == risposta } ?? true }
@@ -118,7 +119,7 @@ struct BancoView: View {
             .dynamicTypeSize(...DynamicTypeSize.xLarge) // spazio fisso
             .padding(8)
             .frame(maxWidth: .infinity, minHeight: 96, alignment: .topLeading)
-            .background(Color.banco)
+            .background(tema.banco)
             .overlay(alignment: .top) { Color.oro.frame(height: 2) }
             .accessibilityElement(children: .combine)
         }
@@ -149,7 +150,7 @@ struct BancoView: View {
             }
         }
         .clipped()
-        .background(Color.legno)
+        .background(tema.tavolo)
     }
 
     @ViewBuilder

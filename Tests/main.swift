@@ -1,14 +1,16 @@
 // Dalla cartella del progetto:
-// swiftc MedievalNotary/Caso.swift MedievalNotary/Livelli.swift Tests/main.swift -o /tmp/medieval-notary-test && /tmp/medieval-notary-test
-precondition(livelli.map(\.id) == [1, 2, 3, 4, 5])
-precondition(Set(livelli.map(\.documenti.count)) == [4, 5])
-for l in livelli {
+// swiftc MedievalNotary/{Caso,Livelli,Islam,Peste}.swift Tests/main.swift -o /tmp/medieval-notary-test && /tmp/medieval-notary-test
+precondition(mondi.map(\.id) == [1, 2, 3] && Set(mondi.map(\.chiave)).count == 3 && mondi[0].chiave == "risolti")
+for m in mondi { precondition(m.livelli.map(\.id) == Array(1...m.livelli.count), m.nome) }
+for l in mondi.flatMap(\.livelli) {
+    precondition([4, 5].contains(l.documenti.count), l.titolo)
     precondition(l.documenti.map(\.id) == ["A", "B", "C", "D", "E"].prefix(l.documenti.count).map { $0 }, l.titolo)
     var timbri = Set<Timbro>()
     for (i, d) in l.documenti.enumerated() {
         precondition(!d.fonte.isEmpty)
         // sullo sportello c'è posto per tre righe
         precondition(d.portatore.battuta.count <= 75, d.portatore.battuta)
+        precondition(d.portatore.nome.count <= 17, d.portatore.nome) // e una per il nome
         let r = d.portatore.richiesta
         precondition(r.giudica(r.giusto) == .fedele)
         switch r.giusto {

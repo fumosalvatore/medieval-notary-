@@ -23,22 +23,11 @@ struct Pixel: View {
 }
 
 extension Pixel {
-    static func ritratto(_ figura: Figura) -> Pixel {
-        let pelle: [Character: Color] = [
-            "s": Color(red: 0.78, green: 0.56, blue: 0.40), "o": Color(red: 0.60, green: 0.39, blue: 0.27),
-            "e": .notte, "m": Color(red: 0.45, green: 0.20, blue: 0.16), "w": .foglio,
-        ]
-        let (righe, abito): ([String], [Character: Color]) = switch figura {
-        case .chierico: (chierico, ["h": Color(red: 0.30, green: 0.20, blue: 0.13), "c": Color(red: 0.20, green: 0.18, blue: 0.20)])
-        case .monaco: (monaco, ["h": Color(red: 0.38, green: 0.27, blue: 0.17), "c": Color(red: 0.31, green: 0.21, blue: 0.13), "a": Color(red: 0.70, green: 0.67, blue: 0.60)])
-        case .studiosa: (studiosa, ["h": Color(red: 0.42, green: 0.17, blue: 0.10), "c": .oltremare, "g": .oro])
-        case .umanista: (umanista, ["h": .rubrica, "k": Color(red: 0.40, green: 0.06, blue: 0.05), "c": Color(red: 0.45, green: 0.10, blue: 0.10)])
-        case .studioso: (studioso, ["h": Color(red: 0.45, green: 0.43, blue: 0.40), "c": .verderame, "g": .notte])
-        case .soldato: (soldato, ["h": Color(red: 0.55, green: 0.56, blue: 0.58), "k": Color(red: 0.36, green: 0.37, blue: 0.40), "c": .rubrica, "g": .oro])
-        case .dama: (dama, ["h": .foglio, "k": Color(red: 0.80, green: 0.74, blue: 0.62), "c": .verderame, "g": .oro])
-        case .mercante: (mercante, ["h": Color(red: 0.16, green: 0.30, blue: 0.42), "k": Color(red: 0.10, green: 0.20, blue: 0.30), "a": Color(red: 0.32, green: 0.20, blue: 0.12), "c": .ocra])
-        }
-        return Pixel(righe: righe, colori: pelle.merging(abito) { $1 })
+    /// I ritratti generati scrivono i colori come 0xRRGGBB.
+    init(righe: [String], tinte: [Character: Int]) {
+        self.init(righe: righe, colori: tinte.mapValues { v in
+            Color(red: Double(v >> 16 & 255) / 255, green: Double(v >> 8 & 255) / 255, blue: Double(v & 255) / 255)
+        })
     }
 
     static let libro = Pixel(righe: [
@@ -65,14 +54,22 @@ extension Pixel {
         return Pixel(righe: righe, colori: ["x": g.colore])
     }
 
-    static let passante = Pixel(righe: [
-        "..x..", ".xxx.", ".xxx.", "..x..", ".xxx.", "xxxxx", "xxxxx", ".xxx.", ".xxx.", ".x.x.", ".x.x.",
-    ], colori: ["x": .notte])
-
-    static func timbro(_ t: Timbro) -> Pixel {
-        Pixel(righe: [
-            "...xxxx...", "..xxxxxx..", "..xxxxxx..", "...xxxx...", "....xx....", "....xx....", "..xxxxxx..", ".xxxxxxxx.", "cccccccccc", "cccccccccc",
-        ], colori: ["x": Color(red: 0.45, green: 0.28, blue: 0.15), "c": t.colore])
+    /// Una sagoma in fila: con il turbante o con il becco, secondo il mondo.
+    static func passante(_ tema: Tema) -> Pixel {
+        switch tema {
+        case .latino: Pixel(righe: [
+            "...xxxx...", "..xxxxxx..", "..xxxxxxx.", "..xxxxx...", "..xxxxxx..", "..xxxxx...", "...xxx....", "..xxxxx...", ".xxxxxxx..", "xxxxxxxx..",
+            "xxxxxxxxx.", "xx.xxxx.xx", "xx.xxxx.xx", "xx.xxxx...", ".xxxxxxx..", ".xxxxxxx..", ".xxxxxxx..", "..xxxxx...", "..xx.xx...", "..xx.xx...", "..xx.xxx..",
+        ], colori: ["x": .notte])
+        case .islam: Pixel(righe: [
+            "...xxxx...", ".xxxxxxxx.", "xxxxxxxxx.", ".xxxxxxxx.", "..xxxxx...", "..xxxxxx..", "..xxxxx...", "...xxxx...", "..xxxxx...", ".xxxxxxx..",
+            "xxxxxxxxx.", "xxxxxxxxx.", "xxxxxxx.xx", ".xxxxxx.xx", ".xxxxxx...", ".xxxxxxx..", ".xxxxxxx..", "xxxxxxxx..", "xxxxxxxxx.", "xxxxxxxxx.", "..xx.xxx..",
+        ], colori: ["x": .notte])
+        case .peste: Pixel(righe: [
+            "...xxxx...", "...xxxx...", "...xxxx...", "xxxxxxxxx.", "..xxxxx...", "..xx.xxx..", "..xxxxxxx.", "..xxxx.xxx", "..xxx...xx", "..xxxx...x",
+            ".xxxxxx...", ".xxxxxxx..", "xxxxxxxx..", "xxxxxxxx..", "xxxxxxxx..", "xxxxxxxxx.", "xxxxxxxxx.", "xxxxxxxxx.", "xxxxxxxxx.", "..xx.xx...", "..xx.xxx..",
+        ], colori: ["x": Color(red: 0.62, green: 0.56, blue: 0.52)])
+        }
     }
 
     private static let intero = [
@@ -147,192 +144,83 @@ extension Pixel {
         "......nppp.............nppp.......",
         "......n..p.............nppp.......",
     ]
-    private static let soldato = [
-        "......hhhh......",
-        "....hhhhhhhh....",
-        "...hhhhhhhhhh...",
-        "...hhhhhhhhhh...",
-        "..kkkkkkkkkkkk..",
-        "..kssssoossssk..",
-        "..ksewsooswesk..",
-        "..kssssoossssk..",
-        "..kksssoossskk..",
-        "..kksssssssskk..",
-        "..kkssmmmmsskk..",
-        "..kkksssssskkk..",
-        "..kkkkkkkkkkkk..",
-        "..hkkkkkkkkkkh..",
-        ".hhccccggcccchh.",
-        "hhhcccggggccchhh",
-        "hhhccccggcccchhh",
-    ]
-    private static let chierico = [
-        ".....hhhhhh.....",
-        "....hssssssh....",
-        "...hssssssssh...",
-        "...hhhhhhhhhh...",
-        "...hssssssssh...",
-        "...hsoossoosh...",
-        "...ssewsswess...",
-        "...ssssoossss...",
-        "....sssoosss....",
-        "....ssssssss....",
-        "....ssmmmmss....",
-        ".....soooos.....",
-        "......ssss......",
-        "...ccccwwcccc...",
-        "..cccccwwccccc..",
-        ".cccccccccccccc.",
-        ".cccccccccccccc.",
-    ]
-    private static let dama = [
-        ".....hhhhhh.....",
-        "...hhhhhhhhhh...",
-        "..hhhhhhhhhhhh..",
-        "..hhgggggggghh..",
-        "..hksssssssskh..",
-        "..hkoossssookh..",
-        "..hkewsssswekh..",
-        "..hksssoossskh..",
-        "..hksssoossskh..",
-        "..hksssssssskh..",
-        "..hkksmmmmskkh..",
-        "..hhkksssskkhh..",
-        "..hhhkkkkkkhhh..",
-        "..hhhhkkkkhhhh..",
-        "..hhccccccchhh..",
-        ".ccccccggcccccc.",
-        ".cccccggggccccc.",
-    ]
-    private static let mercante = [
-        "...hhhhhhhhhh...",
-        "..hhhhhhhhhhhh..",
-        ".hhhhhhhhhhhhhh.",
-        ".kkkkkkkkkkkkkk.",
-        "...assssssssa...",
-        "...aoossssooa...",
-        "...sewsssswes...",
-        "...ssssoossss...",
-        "...assaooassa...",
-        "...aaaaaaaaaa...",
-        "...aaaammaaaa...",
-        "....aaaaaaaa....",
-        ".....aaaaaa.....",
-        "...ccchaahccc...",
-        "..cccchhhhcccc..",
-        ".ccccchhhhccccc.",
-        ".ccccchhhhccccc.",
-    ]
-    private static let monaco = [
-        "......hhhh......",
-        "....hhhhhhhh....",
-        "...hhhhhhhhhh...",
-        "..hhhoooooohhh..",
-        "..hhsssssssshh..",
-        "..hhsaassaashh..",
-        "..hhsewssweshh..",
-        "..hhsssoossshh..",
-        "..hhssaooasshh..",
-        "..hhaaaaaaaahh..",
-        "..hhaaammaaahh..",
-        "..hhaaaaaaaahh..",
-        "..hhhaaaaaahhh..",
-        ".cchhhaaaahhhcc.",
-        ".ccchhhaahhhccc.",
-        "cccccchhhhcccccc",
-        "cccccccccccccccc",
-    ]
-    private static let studiosa = [
-        ".....hhhhhh.....",
-        "...hhhhhhhhhh...",
-        "..hhhhhhhhhhhh..",
-        "..hhhsssshhhhh..",
-        "..hhsssssssshh..",
-        "..hhsoossooshh..",
-        "..hhgggssggghh..",
-        "..hhgewggweghh..",
-        "..hhgggooggghh..",
-        "..hhsssssssshh..",
-        "..hhsssmmssshh..",
-        "..hhhssssssshh..",
-        "..hhh.ssss.hhh..",
-        "...ccwwsswwcc...",
-        "..ccccwwwwcccc..",
-        ".cccccewweccccc.",
-        ".ccccccwwcccccc.",
-    ]
-    private static let umanista = [
-        "....hhhhhhhh....",
-        "..hhhhhhhhhhhh..",
-        ".hhhhhhhhhhhhhh.",
-        ".hkkkkkkkkkkkkh.",
-        ".hhssssssssss...",
-        ".hhsoossoosss...",
-        ".hhsewsswesss...",
-        ".hhssssoossss...",
-        ".hh.sssoosss....",
-        ".hh.ssssssss....",
-        ".hh.sssmmmss....",
-        ".hhh.soooos.....",
-        ".hhh..ssss......",
-        "..hhccwwwwccc...",
-        "..hhcccwwccccc..",
-        ".chhcccccccccc..",
-        ".cccccccccccccc.",
-    ]
-    private static let studioso = [
-        "................",
-        ".....hhhhhh.....",
-        "....hhhhhhhh....",
-        "...hhsssssshh...",
-        "...hssssssssh...",
-        "...hsoossoosh...",
-        "...ggggssgggg...",
-        "...sgewggwegs...",
-        "...sgggoogggs...",
-        "....ssshhsss....",
-        "....sshhhhss....",
-        "....sssmmsss....",
-        ".....ssssss.....",
-        "...cccwwwwccc...",
-        "..cccccewccccc..",
-        ".ccccccewcccccc.",
-        ".ccccccecccccccc",
-    ]
 }
 
-/// La via davanti allo studio, con chi aspetta ancora il suo turno.
+/// La via davanti allo studio, con chi aspetta ancora il suo turno. Ogni mondo ha le sue case.
 struct Via: View {
     let inFila: Int
+    @Environment(\.tema) private var tema
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
             Canvas { c, s in
                 let u = s.height / 20
+                let larga = s.width / u
                 func blocco(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat, _ colore: Color) {
                     c.fill(Path(CGRect(x: x * u, y: y * u, width: w * u, height: h * u)), with: .color(colore))
                 }
-                let cielo = Color(red: 0.42, green: 0.40, blue: 0.38), pietra = Color(red: 0.30, green: 0.28, blue: 0.26)
-                let selciato = Color(red: 0.36, green: 0.33, blue: 0.30)
-                let larga = s.width / u
+                func tinta(_ r: Double, _ g: Double, _ b: Double) -> Color { Color(red: r, green: g, blue: b) }
+                let (cielo, pietra, selciato) = switch tema {
+                case .latino: (tinta(0.42, 0.40, 0.38), tinta(0.30, 0.28, 0.26), tinta(0.36, 0.33, 0.30))
+                case .islam: (tinta(0.83, 0.60, 0.38), tinta(0.58, 0.38, 0.24), tinta(0.66, 0.48, 0.30))
+                case .peste: (tinta(0.25, 0.12, 0.13), tinta(0.13, 0.11, 0.13), tinta(0.19, 0.16, 0.17))
+                }
                 blocco(0, 0, larga, 20, cielo)
-                // case, torri merlate e archi, ripetuti lungo la via
+                if tema == .peste { // la luna rossa
+                    blocco(larga * 0.62, 1.5, 5, 7, tinta(0.62, 0.16, 0.12))
+                    blocco(larga * 0.62 - 1, 2.5, 7, 5, tinta(0.62, 0.16, 0.12))
+                }
+                // case e torri, ripetute lungo la via
                 for i in 0...Int(larga / 34) {
                     let x = CGFloat(i) * 34
-                    blocco(x, 6, 14, 10, pietra)
-                    for f in 0..<3 { blocco(x + 2 + CGFloat(f) * 4, 9, 2, 3, .notte) }
-                    blocco(x + 16, 2, 7, 14, pietra)
-                    for m in 0..<3 { blocco(x + 16 + CGFloat(m) * 2.8, 0.8, 1.4, 1.4, pietra) }
-                    blocco(x + 18.5, 5, 2, 3, .notte)
-                    blocco(x + 24, 9, 9, 7, pietra)
-                    blocco(x + 26, 11, 5, 5, .notte)
-                    blocco(x + 27, 10, 3, 1, .notte)
+                    switch tema {
+                    case .latino:
+                        blocco(x, 6, 14, 10, pietra)
+                        for f in 0..<3 { blocco(x + 2 + CGFloat(f) * 4, 9, 2, 3, .notte) }
+                        blocco(x + 16, 2, 7, 14, pietra)
+                        for m in 0..<3 { blocco(x + 16 + CGFloat(m) * 2.8, 0.8, 1.4, 1.4, pietra) }
+                        blocco(x + 18.5, 5, 2, 3, .notte)
+                        blocco(x + 24, 9, 9, 7, pietra)
+                        blocco(x + 26, 11, 5, 5, .notte)
+                        blocco(x + 27, 10, 3, 1, .notte)
+                    case .islam:
+                        // una cupola, un minareto, una casa con la terrazza e una palma
+                        for (rientro, y) in [(0.0, 7.0), (0.6, 6), (1.6, 5), (3, 4), (4.4, 3)] { blocco(x + 1 + rientro, y, 10 - rientro * 2, 1, tinta(0.16, 0.44, 0.44)) }
+                        blocco(x + 5.7, 1.2, 0.7, 2, .oro)
+                        blocco(x, 8, 12, 8, pietra)
+                        blocco(x + 4, 11, 4, 5, .notte)
+                        blocco(x + 5, 10, 2, 1, .notte)
+                        blocco(x + 14, 3, 3, 13, pietra)
+                        blocco(x + 13.4, 5.5, 4.2, 1, .oro)
+                        blocco(x + 14.7, 1.4, 1.6, 1.8, tinta(0.16, 0.44, 0.44))
+                        blocco(x + 19, 9, 8, 7, pietra)
+                        for f in 0..<2 { blocco(x + 20.5 + CGFloat(f) * 3, 11, 1.8, 2.4, .notte) }
+                        blocco(x + 30, 8, 1, 8, tinta(0.34, 0.21, 0.13))
+                        for (dx, dy, w) in [(-3.0, 7.0, 7.0), (-2, 6, 5), (-3.6, 8, 1.4), (3.2, 8, 1.4)] { blocco(x + dx + 30, dy, w, 1, tinta(0.22, 0.38, 0.20)) }
+                    case .peste:
+                        // case sbarrate con la croce rossa sulla porta, un campanile storto, un comignolo che fuma
+                        for r in 0..<5 { blocco(x + CGFloat(r) * 1.4, 7 - CGFloat(r), 14 - CGFloat(r) * 2.8, 1, pietra) }
+                        blocco(x, 8, 14, 8, pietra)
+                        blocco(x + 5, 10.5, 4, 5.5, tinta(0.24, 0.18, 0.16))
+                        blocco(x + 6.6, 11.2, 0.8, 3.6, tinta(0.72, 0.12, 0.10))
+                        blocco(x + 5.7, 12.2, 2.6, 0.8, tinta(0.72, 0.12, 0.10))
+                        blocco(x + 1.4, 10, 2, 2, tinta(0.78, 0.55, 0.20))
+                        blocco(x + 17, 4, 5, 12, pietra)
+                        blocco(x + 18, 2.5, 3, 1.5, pietra)
+                        blocco(x + 19.2, 0.6, 0.6, 2, pietra)
+                        blocco(x + 18.6, 1.1, 1.8, 0.6, pietra)
+                        blocco(x + 18.6, 6, 1.8, 2.4, .notte)
+                        blocco(x + 24, 9, 9, 7, pietra)
+                        blocco(x + 29, 6.5, 1.8, 2.5, pietra)
+                        for f in 0..<3 { blocco(x + 29.4 + CGFloat(f) * 0.9, 4.6 - CGFloat(f) * 1.6, 1.6, 1.4, tinta(0.40, 0.30, 0.30).opacity(0.7 - Double(f) * 0.2)) }
+                        blocco(x + 26, 11, 1.8, 2, .notte)
+                    }
                 }
                 blocco(0, 16, larga, 4, selciato)
                 for i in 0...Int(larga / 5) { blocco(CGFloat(i) * 5 + CGFloat(i % 2) * 2, i % 2 == 0 ? 17 : 18.6, 2, 0.5, pietra) }
             }
             HStack(spacing: 4) {
-                ForEach(0..<inFila, id: \.self) { _ in Pixel.passante.frame(width: 18, height: 38) }
+                ForEach(0..<inFila, id: \.self) { _ in Pixel.passante(tema).frame(width: 18, height: 38) }
             }
             .padding(.leading, 60)
             .padding(.bottom, 3)
