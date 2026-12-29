@@ -30,11 +30,6 @@ extension Pixel {
         })
     }
 
-    static let libro = Pixel(righe: [
-        ".xxxxxxxxxx.", "xxxxxxxxxxxx", "xxggggggggxx", "xxgxxxxxxgxx", "xxgxxggxxgxx", "xxgxggggxgxx",
-        "xxgxxggxxgxx", "xxgxxxxxxgxx", "xxggggggggxx", "xxxxxxxxxxxx", "xwwwwwwwwwww", ".xxxxxxxxxxx",
-    ], colori: ["x": .oltremare, "g": .oro, "w": .pergamena])
-
     /// Il sigillo finale: intero con il segno del notaio, oppure spezzato. Le righe vengono da Strumenti/sigilli.py.
     static func sigillo(rotto: Bool) -> Pixel {
         let lacci: [Character: Color] = ["p": Color(red: 0.76, green: 0.63, blue: 0.42), "n": Color(red: 0.58, green: 0.45, blue: 0.27)]

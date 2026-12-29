@@ -43,7 +43,7 @@ Controllo dei livelli:
 swiftc MedievalNotary/{Caso,Livelli,Islam,Peste}.swift Tests/main.swift -o /tmp/medieval-notary-test && /tmp/medieval-notary-test
 ```
 
-Musica ed effetti sonori sono originali e si rigenerano con `python3 Strumenti/suoni.py`. I personaggi e i timbri sono disegnati da `python3 Strumenti/ritratti.py`.
+Musica ed effetti sonori sono originali e si rigenerano con `python3 Strumenti/suoni.py`. I personaggi, i timbri e il libro sono disegnati da `python3 Strumenti/ritratti.py`.
 
 ## Crediti
 

@@ -1,4 +1,4 @@
-"""Disegna i personaggi (32x34, di tre quarti verso destra) e i timbri (26x26), e scrive MedievalNotary/Ritratti.swift.
+"""Disegna i personaggi (32x34, di tre quarti verso destra) i timbri e il libro (26x26), e scrive MedievalNotary/Ritratti.swift.
 Uso, dalla cartella del progetto: python3 Strumenti/ritratti.py [anteprima.ppm]"""
 import math, sys
 
@@ -478,6 +478,30 @@ def timbro(segno, c):
     tratto(FOGLIO, *((x0 + x, 17 + y) for y, r in enumerate(righe) for x, k in enumerate(r) if k == "x"))
 
 
+def libro():
+    """Codice chiuso: cuoio blu, cornice e croce d'oro, borchie, pagine e fermagli."""
+    c = OLTREMARE
+    # il taglio delle pagine
+    stendi(forma((4, 20), (23, 20), (23, 25), (4, 25)), lambda x, y: FOGLIO_OMBRA if y % 2 else FOGLIO)
+    # la coperta di sopra, con il dorso a sinistra
+    stendi(forma((2, 1), (24, 1), (24, 20), (2, 20)), sfuma(lambda x, y: (17 - x - y) / 5, tono(c, 1.4), c))
+    stendi(forma((2, 1), (5, 1), (5, 25), (2, 25)), lambda x, y: ORO_OMBRA if y in (4, 10, 16, 22) else tono(c, 1.25) if x == 2 else tono(c, .75))
+    # cornice
+    tratto(ORO, *((x, 3) for x in range(8, 22)), *((8, y) for y in range(3, 18)))
+    tratto(ORO_OMBRA, *((x, 18) for x in range(8, 22)), *((21, y) for y in range(4, 19)))
+    # croce trifogliata con una pietra al centro
+    tratto(ORO, *((14, y) for y in range(6, 16)), *((x, 10) for x in range(10, 20)), (13, 6), (10, 9), (13, 15))
+    tratto(ORO_OMBRA, *((15, y) for y in range(6, 16)), *((x, 11) for x in range(10, 20)), (16, 6), (19, 9), (16, 15), (10, 12), (19, 12))
+    tratto(tono(RUBRICA, 1.4), (14, 10)); tratto(RUBRICA, (15, 10), (14, 11), (15, 11))
+    # borchie agli angoli
+    for x, y in ((7, 2), (21, 2), (7, 17), (21, 17)):
+        tratto(ORO, (x, y), (x + 1, y), (x, y + 1)); tratto(ORO_OMBRA, (x + 1, y + 1))
+    # fermagli
+    for x in (10, 18):
+        tratto(BRONZO, *((x, y) for y in range(20, 25)), *((x + 1, y) for y in range(20, 25)))
+        tratto(ORO, (x, 21), (x + 1, 21))
+
+
 RITRATTI = {
     "chierico": chierico, "monaco": monaco, "studiosa": studiosa, "umanista": umanista,
     "studioso": studioso, "soldato": soldato, "dama": dama, "mercante": mercante,
@@ -505,6 +529,7 @@ def disegni(quali, larghezza, altezza):
 
 
 fatti, timbri = disegni(RITRATTI, L, A), disegni(TIMBRI, 26, 26)
+oggetti = disegni({"libro": libro}, 26, 26)
 
 with open("MedievalNotary/Ritratti.swift", "w") as f:
     f.write("// Generato da Strumenti/ritratti.py: non modificare a mano.\nimport SwiftUI\n\nextension Pixel {\n")
@@ -512,9 +537,9 @@ with open("MedievalNotary/Ritratti.swift", "w") as f:
         f.write(f"    static func {firma} -> Pixel {{\n        switch figura {{\n")
         f.writelines(f"        case .{n}: {n}\n" for n in gruppo)
         f.write("        }\n    }\n")
-    for nome, righe in (fatti | timbri).items():
+    for nome, righe in (fatti | timbri | oggetti).items():
         colori = {c: LETTERE[i] for i, c in enumerate(dict.fromkeys(c for r in righe for c in r if c))}
-        f.write(f"\n    private static let {nome} = Pixel(righe: [\n")
+        f.write(f"\n    {'' if nome in oggetti else 'private '}static let {nome} = Pixel(righe: [\n")
         f.writelines('        "' + "".join(colori.get(c, ".") for c in r) + '",\n' for r in righe)
         f.write("    ], tinte: [\n")
         voci = [f'"{k}": 0x{r:02X}{g:02X}{b:02X}' for (r, g, b), k in colori.items()]
@@ -530,5 +555,5 @@ if len(sys.argv) > 1:
             for y in range(A):
                 f.write(b"".join(bytes(c or fondo) * z for r in tutti[blocco * 6:blocco * 6 + 6] for c in r[y]) * z)
         for y in range(26):
-            riga = b"".join(bytes(c or FOGLIO) * z for r in timbri.values() for c in r[y])
+            riga = b"".join(bytes(c or FOGLIO) * z for r in (timbri | oggetti).values() for c in r[y])
             f.write((riga + bytes(FOGLIO) * (L * z * 6 - len(riga) // 3)) * z)

@@ -864,4 +864,36 @@ extension Pixel {
         "a": 0x120F14, "b": 0x8F572E, "c": 0xC87A40, "d": 0xFFA557, "e": 0x673F21, "f": 0xDBAD47, "g": 0x805729,
         "h": 0xBA730E, "i": 0x804F0A, "j": 0xF2E8CF, "k": 0x543407,
     ])
+
+    static let libro = Pixel(righe: [
+        "..aaaaaaaaaaaaaaaaaaaaaa..",
+        ".abccadddddededeeeeeeeeea.",
+        ".abccadffdededeeeeeeeffea.",
+        ".abccadfgfffffffffffffgea.",
+        ".agggaddfdedeeeeeeeeegeea.",
+        ".abccadefedeeeeeeeeeegeea.",
+        ".abccaedfdeeeffggeeeegeea.",
+        ".abccadefeeeeefgeeeeegeea.",
+        ".abccaedfeeeeefgeeeeegeea.",
+        ".abccadefefeeefgeeegegeea.",
+        ".agggaeefeffffhiffffegeea.",
+        ".abccaeefeggggiiggggegeea.",
+        ".abccaeefegeeefgeeegegeea.",
+        ".abccaeefeeeeefgeeeeegeea.",
+        ".abccaeefeeeeefgeeeeegeea.",
+        ".abccaeefeeeeffggeeeegeea.",
+        ".agggaeefeeeeeeeeeeeegeea.",
+        ".abccaeffeeeeeeeeeeeeffea.",
+        ".abccaefgggggggggggggfgea.",
+        ".abccaeeeeeeeeeeeeeeeeeea.",
+        ".abccaaaaajjaaaaaajjaaaa..",
+        ".abccakkkkffkkkkkkffkkka..",
+        ".agggalllljjlllllljjllla..",
+        ".abccakkkkjjkkkkkkjjkkka..",
+        ".abccalllljjlllllljjllla..",
+        "..aaaaaaaaaaaaaaaaaaaaa...",
+    ], tinte: [
+        "a": 0x120F14, "b": 0x2950A6, "c": 0x193064, "d": 0x2E5ABA, "e": 0x214085, "f": 0xDBAD47, "g": 0x946924,
+        "h": 0xCF241C, "i": 0x941A14, "j": 0x805729, "k": 0xBDB096, "l": 0xF2E8CF,
+    ])
 }
