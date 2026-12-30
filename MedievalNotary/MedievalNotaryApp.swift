@@ -57,6 +57,8 @@ struct BancoView: View {
     @State private var posizioni: [String: CGPoint] = [:]
     @Environment(\.accessibilityReduceMotion) private var menoMovimento
     @Environment(\.tema) private var tema
+    @Environment(\.dynamicTypeSize) private var testo
+    private var testoGrande: Bool { testo.isAccessibilitySize }
 
     private var visitatore: Visitatore? { arrivati > 0 ? documenti[arrivati - 1].portatore : nil }
     private var risolta: Bool { visitatore.map { $0.richiesta.giusto == risposta } ?? true }
@@ -144,8 +146,9 @@ struct BancoView: View {
                         ForEach(d.paragrafi.indices, id: \.self) { passo(d.paragrafi[$0], Passo(documento: d.id, paragrafo: $0)) }
                     }
                 }
-                foglio(Self.cronaca, tinta: Color(red: 0.93, green: 0.86, blue: 0.70), misura: misura, tavolo: g.size) {
-                    if sigillata { esito } else if let visitatore { pagina(visitatore) } else { Text("La pagina è ancora bianca. Chiama il primo della fila.") }
+                foglio(Self.cronaca, tinta: Color(red: 0.93, green: 0.86, blue: 0.70), misura: misura, tavolo: g.size,
+                       piede: basso(misura) && siTimbra ? AnyView(timbri(alti: 30)) : nil) {
+                    if sigillata { esito } else if let visitatore { pagina(visitatore, timbriInFondo: basso(misura)) } else { Text("La pagina è ancora bianca. Chiama il primo della fila.") }
                 }
             }
         }
@@ -153,8 +156,16 @@ struct BancoView: View {
         .background(tema.tavolo)
     }
 
+    /// Sui telefoni i timbri stanno fissi in fondo al foglio: sotto una frase lunga finirebbero nascosti.
+    private func basso(_ misura: CGSize) -> Bool { misura.height < 340 }
+
+    /// Chi è allo sportello aspetta un timbro.
+    private var siTimbra: Bool {
+        if !sigillata, risposta == nil, case .timbro = visitatore?.richiesta.giusto { true } else { false }
+    }
+
     @ViewBuilder
-    private func foglio(_ id: String, lettera: String? = nil, titolo: String? = nil, tinta: Color, misura: CGSize, tavolo: CGSize,
+    private func foglio(_ id: String, lettera: String? = nil, titolo: String? = nil, tinta: Color, misura: CGSize, tavolo: CGSize, piede: AnyView? = nil,
                         @ViewBuilder contenuto: () -> some View) -> some View {
         if let livello = aperti.firstIndex(of: id) {
             // la Cronaca nasce a destra, gli altri fogli a sinistra, così si confrontano subito
@@ -162,7 +173,7 @@ struct BancoView: View {
             Foglio(titolo: titolo ?? id, lettera: lettera, tinta: tinta, tavolo: tavolo,
                    posizione: Binding { posizioni[id] ?? inizio } set: { posizioni[id] = $0 },
                    davanti: { porta(id) }, chiudi: { aperti.removeAll { $0 == id }; Suono.carta.suona() },
-                   contenuto: contenuto)
+                   piede: piede, contenuto: contenuto)
                 .id(id == Self.cronaca ? "\(arrivati)\(sigillata)" : id) // ogni pagina riparte dall'alto
                 .frame(width: misura.width, height: misura.height)
                 .offset(x: (posizioni[id] ?? inizio).x, y: (posizioni[id] ?? inizio).y)
@@ -337,7 +348,7 @@ struct BancoView: View {
     }
 
     @ViewBuilder
-    private func pagina(_ chi: Visitatore) -> some View {
+    private func pagina(_ chi: Visitatore, timbriInFondo: Bool) -> some View {
         let richiesta = chi.richiesta
         if let risposta {
             // il verdetto sta in cima, così si vede senza scorrere
@@ -365,7 +376,7 @@ struct BancoView: View {
             case .timbro:
                 Text("\(chi.nome) vuole che tu scriva:").font(.nota)
                 Text("«\(richiesta.affermazione)»").font(.evidenza)
-                timbri
+                if !timbriInFondo { timbri(alti: 44) }
             case .passi:
                 Text("\(chi.nome) vuole le prove:").font(.nota)
                 Text("«\(richiesta.affermazione)»").font(.evidenza)
@@ -377,6 +388,7 @@ struct BancoView: View {
                 }
             case .parola:
                 Text("\(chi.nome) vuole la parola sotto la macchia:").font(.nota)
+                    .dynamicTypeSize(...DynamicTypeSize.xLarge) // lascia posto alle lettere
                 if let manoscritto { trascrizione(manoscritto) }
             }
         }
@@ -413,18 +425,19 @@ struct BancoView: View {
         }
     }
 
-    private var timbri: some View {
+    private func timbri(alti altezza: CGFloat) -> some View {
         HStack(spacing: 4) {
             ForEach(Timbro.allCases, id: \.self) { t in
                 Button { consegna(.timbro(t)) } label: {
-                    VStack(spacing: 4) {
-                        Pixel.timbro(t).frame(height: 44)
+                    VStack(spacing: altezza < 44 ? 2 : 4) {
+                        Pixel.timbro(t).frame(height: altezza)
                         Text(t.nome)
-                            .font(.etichetta).lineLimit(1)
+                            .font(.etichetta).lineLimit(1).minimumScaleFactor(0.7)
                             .dynamicTypeSize(...DynamicTypeSize.large) // spazio fisso
                             .foregroundStyle(t.colore)
                     }
-                    .padding(.vertical, 6)
+                    .padding(.vertical, altezza < 44 ? 3 : 6)
+                    .padding(.horizontal, 2)
                     .frame(maxWidth: .infinity)
                     .background(Color.foglio)
                     .border(Color.oro)
@@ -506,7 +519,8 @@ struct BancoView: View {
 
     @ViewBuilder
     private var esito: some View {
-        HStack(spacing: 10) {
+        let accanto = testoGrande ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
+        accanto {
             Pixel.sigillo(rotto: falsi > 0).frame(width: 104, height: 118)
             VStack(alignment: .leading, spacing: 8) {
                 Text(rubricato: falsi == 0 ? String(localized: "**Cronaca fedele.** Nessun falso storico.") : String(localized: "**Falsi creati: \(falsi).** Ne resta la traccia."))
@@ -520,6 +534,7 @@ struct BancoView: View {
                         .border(Color.oro, width: 2)
                 }
                 .buttonStyle(Tasto(peso: .medium))
+                .dynamicTypeSize(...DynamicTypeSize.xLarge) // spazio fisso
             }
         }
         ForEach(documenti) { d in
@@ -550,6 +565,8 @@ struct Foglio<Contenuto: View>: View {
     @Binding var posizione: CGPoint
     let davanti: () -> Void
     let chiudi: () -> Void
+    /// Resta fermo in fondo mentre il testo scorre.
+    let piede: AnyView?
     @ViewBuilder let contenuto: Contenuto
     @State private var presa: CGPoint?
 
@@ -566,7 +583,7 @@ struct Foglio<Contenuto: View>: View {
                 .gesture(trascina)
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
-                Button(action: chiudi) { Image(systemName: "xmark").frame(width: 44, height: 44) }
+                Button(action: chiudi) { Image(systemName: "xmark").dynamicTypeSize(...DynamicTypeSize.xLarge).frame(width: 44, height: 44) }
                     .buttonStyle(Tasto())
                     .accessibilityLabel("Riponi \(titolo)")
             }
@@ -576,8 +593,14 @@ struct Foglio<Contenuto: View>: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) { contenuto }
                     .font(.testo)
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1) // oltre, in un foglio così stretto le parole si spezzano
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(10)
+            }
+            .scrollIndicatorsFlash(onAppear: true) // fa capire che c'è altro da leggere
+            if let piede {
+                Color.oro.frame(height: 1)
+                piede.padding(4)
             }
         }
         .foregroundStyle(Color.inchiostro)
