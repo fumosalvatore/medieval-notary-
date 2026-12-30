@@ -1,0 +1,16 @@
+Medieval Notary is a single-player historical puzzle game. No account, sign-in or special setup is needed, and there are no purchases.
+
+HOW TO PLAY
+1. Hold the device in landscape (in portrait the app shows a "Turn your device" screen on purpose).
+2. Tap Start game, choose a world, then level 1. The other levels unlock in order.
+3. Tap Next! to call the first visitor, read the document on the table, then answer in the Chronicle sheet.
+Quick example, The Latin West, level 1, first visitor: tap "Rejected".
+
+LANGUAGES
+The game is in Italian when the device is in Italian, and in English otherwise.
+
+CONTENT
+The levels are based on real historical sources, listed in Credits with links that open in the browser. Sources are summarized or quoted briefly. "The Poisoned Wells" shows that the medieval accusation against the Jews was false; it condemns the persecution. There is no graphic imagery.
+
+DATA
+The app has no servers and collects no data. Progress and settings are stored only on the device.
