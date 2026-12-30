@@ -4,7 +4,7 @@ I testi sono in `testi/it` e `testi/en-US`, gli screenshot in `screenshot/it` e 
 In App Store Connect usa il menu delle lingue in alto a destra per aggiungere la seconda lingua (English (U.S.) o Italian).
 
 ## Prima di tutto
-- [ ] Aspetta che la build 1.0 (5) sia pronta in TestFlight. **Non inviare la build 4:** le manca la dichiarazione sulla privacy richiesta da Apple.
+- [ ] Usa la build **6** di App Store Connect. **Non inviare la 5 o le precedenti:** manca la dichiarazione sulla privacy richiesta da Apple. (Xcode ha aumentato da solo il numero durante il caricamento.)
 
 ## Informazioni sull'app
 | Campo | Che cosa mettere |
@@ -57,7 +57,7 @@ Alla domanda se raccogli dati rispondi **No, non raccogliamo dati da questa app*
 | URL assistenza | `https://github.com/fumosalvatore/medieval-notary-/blob/main/AppStore/assistenza.md` |
 | URL marketing (facoltativo) | `https://github.com/fumosalvatore/medieval-notary-` |
 | Copyright | `2026 Salvatore Fumo` |
-| Build | 1.0 (5) |
+| Build | 1.0 (6) |
 | Accesso richiesto | No, togli la spunta |
 | Note per la revisione | `testi/note-per-la-revisione.txt` |
 | Contatto per la revisione | Il tuo nome, telefono ed email (li vede solo Apple) |
